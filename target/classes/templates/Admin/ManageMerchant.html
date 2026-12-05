@@ -1,0 +1,68 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+	<body>
+		<main>
+			<div class="row">
+				<div class="col-sm-12">
+					<div class="card">
+						<div class="card-header bg-success p-0 text-light "><h3 class="fw-bold text-center">Manage Merchants</h3></div>
+							<div class="card-body">
+								<div class="table-responsive">
+									<table id="example" class="table table-bordered">
+										<thead>
+										<tr>
+											<th>Sr. No.</th>
+											<th>Profile Pic</th>
+											<th>Merchant Name</th>
+											<th>Email</th>
+											<th>Contact Number</th>
+											<th>Aadhar number</th>
+											<th>PanCard Number</th>
+											<th>Address</th>
+											<th>Reg. Date</th>
+											<th>Status</th>
+											<th>Action</th>
+											
+										</tr>
+										</thead>
+										<tbody>
+											<tr th:each="f, srno:${merchantList}">
+												<td class="text-center" th:text="${srno.index+1}">#1</td>
+												<td>@</td>
+												<td th:text="${f.name}">ABCD</td>
+												<td th:text="${f.email}">ex@gmail.com</td>
+												<td th:text="${f.ContactNumber}">98xxxxxx10</td>t
+												<td th:text="${f.AadharNumber}">99xxxxxx00</td>
+												<td th:text="${f.panCard}">abcde1234a</td>
+												<td th:text="${f.address}">Unknown Address</td>
+												<td th:text="${f.regDate}">DD/MM/YYYY</td>
+												
+												<td>
+													<a th:href="@{MerchantStatus(id=${f.id})}" th:if="${f.status.name()=='PENDING'}" class="btn btn-warning" th:text="${f.status}"></a>
+													<a th:href="@{MerchantStatus(id=${f.id})}" th:if="${f.status.name()=='APPROVED'}" class="btn btn-warning" th:text="${f.status}"></a>
+													<a th:href="@{MerchantStatus(id=${f.id})}" th:if="${f.status.name()=='DISABLED'}" class="btn btn-warning" th:text="${f.status}"></a>
+												</td>
+												</td>
+												<td>
+													<a href="#" class="btn btn-success btn-sm">Edit</a>
+													<a th:href="@{DeleteMerchant(id=${f.id})}" onclick="return confirm('Are you sure want to delete?')" class="btn btn-danger btn-sm">Delete</a>
+													</td>
+											</tr>
+										</tbody>
+									</table>
+								</div>							
+						</div>
+					</div>
+				</div>
+			</div>
+			
+			<input type="hidden" id="msg" th:if="#{msg}" th:value="${msg}" />
+			<script type="text/javascript">
+				var msg = document.getElementById("msg");
+				if(msg.value!=""){
+					alert(msg.value);
+				}
+				
+			</script>
+		</main>
+	</body>
+</html>

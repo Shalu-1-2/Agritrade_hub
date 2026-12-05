@@ -1,0 +1,53 @@
+<html th:replace="~{Admin/Adminbase::layout(~{::main})}">
+	
+	<body>
+		<main>
+			<div class="row">
+							<div class="col-sm-12">
+								<div class="card">
+									<div class="card-header bg-success p-0 text-light "><h3 class="fw-bold text-center">Manage Merchants</h3></div>
+										<div class="card-body">
+											<div class="table-responsive">
+												<table id="example" class="table table-bordered">
+													<thead>
+													<tr>
+														<th>Sr. No.</th>
+														<th>Seller Name</th>
+			                                             <th> Seller Contact </th>
+														<th>Buyer Name</th>
+			                    	                         <th>Address</th>
+														<th>Product Name</th>
+														<th>Product Image </th>
+														<th>Product Category</th>
+														<th> Product Price</th>
+														<th>Total Payment</th>
+														<th>Quantity</th>
+														<th>Order Id</th>
+			                                          	<th>Order Date</th>
+			                                          	<th>Delivery Date</th>
+														<th>Status</th>		
+													</tr>
+													</thead>
+													<tbody>
+														<tr th:each="o, srno:${ordList}">
+															<td class="text-center" th:text="${srno.index+1}">#1</td>
+															<td th:text="${o.order.farmer.name}"></td>
+															<td th:text="${o.order.farmer.contactNumber}"></td>
+															<td th:text="${o.order.merchant.name}"></td>
+															<td th:text="${o.order.farmer.address}"></td>
+															<td th:text="${o.order.productName}"></td>
+															<td ></td>
+															<td ></td>										
+															
+														</tr>
+													</tbody>
+												</table>
+											</div>							
+									</div>
+								</div>
+							</div>
+						</div>
+						
+		</main>
+	</body>
+</html>

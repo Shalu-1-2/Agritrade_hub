@@ -1,0 +1,31 @@
+#hero {
+    background-image: url('../images/hero_5.jpg');
+    background-size: cover;
+    height: 1000px;
+}
+
+#about {
+    background-image: url('../images/7795297.jpg');
+    height: 400px;
+    background-size: cover;
+}
+
+#aboutf {
+    background-image: url('../images/login.png');
+    height: 400px;
+    background-size: cover;
+}
+
+#aboutR {
+    background-image: url('../images/login1.png');
+    height: 400px;
+    background-size:contain;
+}
+
+.zoom-in img{
+    transition: 0.5s ease;
+}
+
+.zoom-in:hover img {
+    transform: scale(1.1);
+}

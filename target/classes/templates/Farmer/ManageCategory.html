@@ -1,0 +1,54 @@
+<html th:replace="~{Farmer/Farmerbase::layout(~{::main})}">
+	
+	<body>
+		<main>
+
+			<div class="row">
+						<div class="col-sm-12">
+							<div class="card">
+								<div class="card-header bg-success p-0 text-light ">
+									<h3 class="fw-bold text-center">Manage Product</h3>
+								</div>
+								<div class="card-body">
+									<div class="table-responsive">
+										<table class="table table-bordered">
+											<thead>
+												<tr>
+													<th>Sr. No.</th>
+													<th>Product Name</th>
+													<th>Product_Price_Unit</th>
+													<th>Quantity</th>
+													<th>Offer_price</th>
+													<th>Category</th>
+													<th>Product_Image</th>
+													<th>Action</th>
+
+												</tr>
+											</thead>
+											<tbody>
+												<tr th:each="p, srno:${productList}">
+													<td th:text="${srno.index+1}">#1</td>
+													<td>@</td>
+													<td th:text="${p.productName}">rice</td>
+													<td th:text="${p.pricePerUnit}">34</td>
+													<td th:text="${p.quantity}">6</td>
+													<td th:text="${p.offerPrice}">6</td>
+													<td th:text="${p.category}">category</td>
+													<td th:text="${p.productImage}">Images</td>
+													<td>
+														<a href="#" class="btn btn-success btn-sm">EDIT</a>
+														<a href="#" class="btn btn-success btn-sm">DELETE</a>
+
+													</td>
+												</tr>
+											</tbody>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+		</main>
+	</body>
+</html>

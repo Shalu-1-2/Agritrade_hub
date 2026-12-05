@@ -1,0 +1,61 @@
+<html th:replace="~{Farmer/Farmerbase::layout(~{::main})}">
+
+<body>
+	<main>
+		<div class="row">
+			<div class="col-sm-8 mx-auto">
+				<div th:if="${msg}" class="alert alert-warning alert-dismissible fade show ms-5 mx-auto"
+					style="width: 500px;" role="alert">
+					<span th:text="${msg}"></span>
+				</div>
+				<div class="card">
+					<div class="card-header bg-success p-0 text-light ">
+						<h3 class="fw-bold text-center">Add Category</h3>
+					</div>
+					<div class="card-body">
+						<form method="post" th:object="${product}" enctype="multipart/form-data">
+							<div class="row">
+								<div class="col-sm-6 mb-3 mx-auto">
+									<label class="fw-bold"></label>
+									<input type="text" placeholder="Product Name" th:field="${product.productName}"
+										required class="form-control p-4" style="height: 60px;" />
+								</div>
+								<div class="col-sm-6 mb-3 mx-auto">
+									<select class="form-control" required th:field="${product.category}">
+										<option value="">--Select Category--</option>
+										<option th:each="cate : ${categories}" th:value="${cate.categoryName}" th:text="${cate.categoryName}" value="">Option 1</option>
+									</select>
+								</div>
+								<div class="col-sm-6 mb-3 mx-auto">
+									<input type="number" placeholder="Product Quantity (in kg)"
+										th:field="${product.quantity}" required class="form-control p-4"
+										style="height: 60px;" />
+								</div>
+								<div class="col-sm-6 mb-3 mx-auto">
+									<input type="number" placeholder="Product Price (price/unit)"
+										th:field="${product.pricePerUnit}" required class="form-control p-4"
+										style="height: 60px;" />
+								</div>
+								<div class="col-sm-6 mb-3 mx-auto">
+									<input type="number" placeholder="Offer in Percentage (Ex : 2,5,10...)"
+										th:field="${product.offerPrice}" required class="form-control p-4"
+										style="height: 60px;" />
+								</div>
+								<div class="col-sm-6 mb-3 mx-auto">
+									<input type="file" name="Image" required class="form-control p-4"
+										style="height: 60px;" />
+								</div>
+								<div class="col-sm-12 my-3 text-center">
+									<button type="submit"
+										class="form-control mt-3 bg-success text-light fw-bold">Add</button>
+								</div>
+							</div>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</main>
+</body>
+
+</html>
